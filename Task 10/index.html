@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-threading & Synchronization Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Concurrency Simulator</h1>
+        <p>Demonstrating Race Conditions vs. Synchronization</p>
+
+        <div class="controls">
+            <button id="btn-race" class="btn danger">Run Unsafe (Race Condition)</button>
+            <button id="btn-sync" class="btn success">Run Safe (With Mutex Lock)</button>
+            <button id="btn-reset" class="btn secondary">Reset</button>
+        </div>
+
+        <div class="resource-container">
+            <h2>Shared Resource: Bank Balance</h2>
+            <div id="balance-display">0</div>
+            <p>Expected Result (if 3 threads add 10 each): <strong>30</strong></p>
+        </div>
+
+        <div class="threads-container">
+            <div class="thread" id="thread-1">
+                <h3>Thread 1</h3>
+                <div class="status">Idle</div>
+                <div class="progress-bar"><div class="fill"></div></div>
+                <div class="log">Waiting...</div>
+            </div>
+
+            <div class="thread" id="thread-2">
+                <h3>Thread 2</h3>
+                <div class="status">Idle</div>
+                <div class="progress-bar"><div class="fill"></div></div>
+                <div class="log">Waiting...</div>
+            </div>
+
+            <div class="thread" id="thread-3">
+                <h3>Thread 3</h3>
+                <div class="status">Idle</div>
+                <div class="progress-bar"><div class="fill"></div></div>
+                <div class="log">Waiting...</div>
+            </div>
+        </div>
+
+        <div class="console-log" id="main-log">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

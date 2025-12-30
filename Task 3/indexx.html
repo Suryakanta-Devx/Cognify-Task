@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Grade Calculator</h1>
+        <p>Enter grades one by one to build your list.</p>
+
+        <div class="input-group">
+            <input type="number" id="gradeInput" placeholder="0 - 100" min="0" max="100">
+            <button id="addBtn">Add Grade</button>
+        </div>
+
+        <div class="grade-list-container">
+            <h3>Grades Entered:</h3>
+            <ul id="gradeList">
+                </ul>
+        </div>
+
+        <button id="calcBtn" class="calc-btn">Calculate Average</button>
+        
+        <div id="result" class="result-box">
+            Average will appear here...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Password Strength Checker</h1>
+            <p>Cognifyz - Where Data Meets Intelligence</p>
+        </header>
+
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="Enter your password">
+            <button id="toggleBtn">👁️</button>
+        </div>
+
+        <div class="strength-meter">
+            <div id="strengthBar"></div>
+        </div>
+        <p id="strengthText">Strength: <span id="strengthLabel">...</span></p>
+
+        <ul class="requirements">
+            <li id="req-length" class="invalid">At least 8 characters</li>
+            <li id="req-upper" class="invalid">At least 1 Uppercase Letter</li>
+            <li id="req-lower" class="invalid">At least 1 Lowercase Letter</li>
+            <li id="req-number" class="invalid">At least 1 Number</li>
+            <li id="req-special" class="invalid">At least 1 Special Character (!@#$)</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

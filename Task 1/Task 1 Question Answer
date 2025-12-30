@@ -1,0 +1,220 @@
+Temperature Converter
+
+Description: Create a program that converts
+temperatures between Celsius and
+Fahrenheit. Prompt the user to enter a
+temperature value and the unit of
+measurement, and then perform the
+conversion. Display the converted
+temperature.
+
+Skills: Basic input/output operations,
+arithmetic operations.
+
+
+
+                    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Temperature Converter</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --text-color: #333;
+            --bg-color: #f4f4f9;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .converter-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            background: #eee;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .radio-group label {
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-area {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f0f8ff;
+            border: 1px solid #cce7ff;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .error {
+            color: #d32f2f;
+            background-color: #ffebee;
+            border-color: #ffcdd2;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-card">
+        <h2>Temperature Converter</h2>
+        
+        <div class="input-group">
+            <input type="number" id="tempInput" placeholder="Enter temperature" step="any">
+        </div>
+
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="unit" value="C" checked> Celsius
+            </label>
+            <label>
+                <input type="radio" name="unit" value="F"> Fahrenheit
+            </label>
+        </div>
+
+        <button onclick="convertTemperature()">Convert</button>
+
+        <div id="resultDisplay" class="result-area">
+            Result will appear here
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        function convertTemperature() {
+            // 1. Get Elements
+            const tempInput = document.getElementById('tempInput').value;
+            const unitInputs = document.getElementsByName('unit');
+            const resultDisplay = document.getElementById('resultDisplay');
+
+            // 2. Determine selected unit
+            let selectedUnit;
+            for (const unit of unitInputs) {
+                if (unit.checked) {
+                    selectedUnit = unit.value;
+                    break;
+                }
+            }
+
+            // 3. Validation: Check if input is empty
+            if (tempInput === "") {
+                resultDisplay.textContent = "Please enter a number.";
+                resultDisplay.classList.add("error");
+                return;
+            }
+
+            // 4. Parse the number
+            const tempValue = parseFloat(tempInput);
+
+            // 5. Calculation Logic
+            let result;
+            let resultUnit;
+
+            // Remove error styling if it exists
+            resultDisplay.classList.remove("error");
+
+            if (selectedUnit === 'C') {
+                // Input is Celsius, convert to Fahrenheit
+                // Formula: (C * 9/5) + 32
+                result = (tempValue * 9/5) + 32;
+                resultUnit = "°F";
+                resultDisplay.textContent = `${tempValue}°C = ${result.toFixed(2)}${resultUnit}`;
+            } else {
+                // Input is Fahrenheit, convert to Celsius
+                // Formula: (F - 32) * 5/9
+                result = (tempValue - 32) * 5/9;
+                resultUnit = "°C";
+                resultDisplay.textContent = `${tempValue}°F = ${result.toFixed(2)}${resultUnit}`;
+            }
+        }
+        
+        // Bonus: Allow pressing "Enter" key to convert
+        document.getElementById("tempInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                convertTemperature();
+            }
+        });
+    </script>
+</body>
+</html>
